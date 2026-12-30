@@ -1,4 +1,5 @@
-﻿name: Employee API CI
+﻿
+name: Employee API CI
 
 on:
   push:
@@ -61,7 +62,7 @@ jobs:
           COMMAND_ID=$(aws ssm send-command \
             --instance-ids i-062fc4c819dce5888 \
             --document-name AWS-RunShellScript \
-            --parameters "commands=[\"aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin 835665967941.dkr.ecr.ap-south-1.amazonaws.com\",\"docker pull $IMAGE_URI\",\"docker rm -f employee-api || true\",\"docker run -d --name employee-api --restart unless-stopped -p 80:8080 $IMAGE_URI\",\"for i in $(seq 1 30); do curl -fsS http://localhost/actuator/health && exit 0; sleep 5; done; exit 1\"]" \
+            --parameters "commands=[\"aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin 835665967941.dkr.ecr.ap-south-1.amazonaws.com\",\"docker pull $IMAGE_URI\",\"docker rm -f employee-api || true\",\"docker run -d --name employee-api --restart unless-stopped -p 80:8080 $IMAGE_URI\",\"sleep 15 && curl --fail http://localhost/actuator/health\"]" \
             --region ap-south-1 \
             --query 'Command.CommandId' \
             --output text)
